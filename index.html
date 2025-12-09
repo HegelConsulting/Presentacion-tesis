@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thesis Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      h1, h2, h3 {
+        font-family: 'Merriweather', serif;
+      }
+      
+      /* 
+         Print Container Styling 
+         - Positioned far off-screen to be invisible to the user but "visible" to the DOM renderer.
+         - Fixed width/height to ensure consistent aspect ratio for html2canvas.
+      */
+      .print-container {
+        position: fixed;
+        top: 0;
+        left: -10000px; /* Move far off-screen */
+        width: 1280px;
+        height: 720px;
+        z-index: -9999;
+        overflow: hidden;
+      }
+      
+      .print-slide {
+        width: 1280px;
+        height: 720px; /* 16:9 Aspect Ratio */
+        background: white;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+      }
+
+      /* 
+         CRITICAL: Override animations for PDF generation.
+         Forces all elements to be fully opaque and untransformed
+         so the PDF captures the "final" state, not an initial hidden state.
+      */
+      .print-slide * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "jspdf": "https://aistudiocdn.com/jspdf@^3.0.4",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-900 text-slate-100 overflow-hidden">
+    <div id="root"></div>
+  </body>
+</html>
