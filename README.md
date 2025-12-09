@@ -15,6 +15,14 @@ View your app in AI Studio: https://ai.studio/apps/drive/1HCsJpx-n1k4PWaJL-GTRqv
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Run the app:
    `npm run dev`
+
+## Export Options
+
+The presentation can be exported in two formats:
+
+- **PDF**: Click "Export PDF" to generate a PDF file
+- **PowerPoint**: Click "Export PowerPoint" to generate a `.pptx` file that can be opened and edited in Microsoft PowerPoint, Google Slides, or other compatible presentation software
+
+Both export formats maintain the 16:9 aspect ratio and preserve all visual elements including charts and graphics.

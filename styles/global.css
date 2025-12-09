@@ -1,0 +1,793 @@
+/* Global Presentation Styles - Apple-Quality Transitions & Hover Effects */
+
+/* ============================================
+   CONTENT ENTRANCE ANIMATIONS (Smooth Text & Component Reveals)
+   ============================================ */
+
+/* Base animation classes for content appearance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide content animation - triggers when slide becomes visible */
+.slide-layout-container {
+  animation: fadeInScale 400ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Header animations */
+.slide-layout-container header {
+  animation: fadeInDown 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 100ms both;
+}
+
+.slide-layout-container header h1 {
+  animation: fadeInLeft 600ms cubic-bezier(0.4, 0.0, 0.2, 1) 200ms both;
+}
+
+.slide-layout-container header h2 {
+  animation: fadeInLeft 600ms cubic-bezier(0.4, 0.0, 0.2, 1) 300ms both;
+}
+
+.slide-layout-container header [class*="section"] {
+  animation: fadeInLeft 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 150ms both;
+}
+
+/* Main content area - staggered children */
+.slide-layout-container main {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 400ms both;
+}
+
+/* Staggered animation for direct children of main */
+.slide-layout-container main > div > *:nth-child(1) {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 500ms both;
+}
+
+.slide-layout-container main > div > *:nth-child(2) {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 600ms both;
+}
+
+.slide-layout-container main > div > *:nth-child(3) {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 700ms both;
+}
+
+.slide-layout-container main > div > *:nth-child(4) {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 800ms both;
+}
+
+.slide-layout-container main > div > *:nth-child(5) {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) 900ms both;
+}
+
+/* Utility classes for manual animation control */
+.animate-fade-in-up {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 400ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* Stagger delays for lists and grids */
+.stagger-1 { animation-delay: 100ms; }
+.stagger-2 { animation-delay: 200ms; }
+.stagger-3 { animation-delay: 300ms; }
+.stagger-4 { animation-delay: 400ms; }
+.stagger-5 { animation-delay: 500ms; }
+.stagger-6 { animation-delay: 600ms; }
+.stagger-7 { animation-delay: 700ms; }
+.stagger-8 { animation-delay: 800ms; }
+
+/* List items animation */
+ul > li,
+ol > li {
+  animation: fadeInLeft 400ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+ul > li:nth-child(1) { animation-delay: 200ms; }
+ul > li:nth-child(2) { animation-delay: 300ms; }
+ul > li:nth-child(3) { animation-delay: 400ms; }
+ul > li:nth-child(4) { animation-delay: 500ms; }
+ul > li:nth-child(5) { animation-delay: 600ms; }
+ul > li:nth-child(6) { animation-delay: 700ms; }
+ul > li:nth-child(7) { animation-delay: 800ms; }
+ul > li:nth-child(8) { animation-delay: 900ms; }
+
+/* Grid items animation */
+.grid > div {
+  animation: fadeInScale 400ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+.grid > div:nth-child(1) { animation-delay: 200ms; }
+.grid > div:nth-child(2) { animation-delay: 300ms; }
+.grid > div:nth-child(3) { animation-delay: 400ms; }
+.grid > div:nth-child(4) { animation-delay: 500ms; }
+.grid > div:nth-child(5) { animation-delay: 600ms; }
+.grid > div:nth-child(6) { animation-delay: 700ms; }
+.grid > div:nth-child(7) { animation-delay: 800ms; }
+.grid > div:nth-child(8) { animation-delay: 900ms; }
+
+/* Card animations */
+[class*="bg-"][class*="rounded"]:not(button):not(input) {
+  animation: fadeInScale 400ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* Text elements subtle animation */
+p, h3, h4, h5, h6 {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* Paragraphs get staggered delay */
+p:nth-of-type(1) { animation-delay: 300ms; }
+p:nth-of-type(2) { animation-delay: 400ms; }
+p:nth-of-type(3) { animation-delay: 500ms; }
+p:nth-of-type(4) { animation-delay: 600ms; }
+
+/* Headings animation */
+h1, h2 {
+  animation: fadeInDown 600ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+h3, h4, h5, h6 {
+  animation: fadeInUp 500ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* Icon animations */
+svg[class*="lucide"],
+[class*="lucide"] {
+  animation: fadeInScale 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Button animations */
+button:not([disabled]) {
+  animation: fadeInScale 400ms cubic-bezier(0.4, 0.0, 0.2, 1) both;
+}
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .slide-layout-container,
+  .slide-layout-container header,
+  .slide-layout-container header h1,
+  .slide-layout-container header h2,
+  .slide-layout-container main,
+  .slide-layout-container main > div > *,
+  ul > li,
+  ol > li,
+  .grid > div,
+  [class*="bg-"][class*="rounded"],
+  p, h1, h2, h3, h4, h5, h6,
+  svg[class*="lucide"],
+  button {
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   SLIDE TRANSITIONS (Apple-Quality, Very Light)
+   ============================================ */
+
+.slide-transition-enter {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.slide-transition-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 400ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 400ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.slide-transition-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-transition-exit-active {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 300ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Fade transition for title/end slides */
+.slide-fade-enter {
+  opacity: 0;
+}
+
+.slide-fade-enter-active {
+  opacity: 1;
+  transition: opacity 500ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.slide-fade-exit {
+  opacity: 1;
+}
+
+.slide-fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* ============================================
+   HOVER EFFECTS - Universal Component Hovers
+   ============================================ */
+
+/* Auto-apply hover to cards/boxes - but exclude buttons and inputs */
+div[class*="bg-"][class*="rounded"]:not(button):not(input):not(select):not(textarea):not([class*="absolute"]):not([class*="fixed"]) {
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              box-shadow 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  cursor: pointer;
+}
+
+div[class*="bg-"][class*="rounded"]:not(button):not(input):not(select):not(textarea):not([class*="absolute"]):not([class*="fixed"]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+              0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Card/Box Hover Effects */
+.hover-lift,
+[class*="bg-"][class*="rounded"]:not(button):not(input) {
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              box-shadow 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              opacity 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-lift:hover,
+[class*="bg-"][class*="rounded"]:not(button):not(input):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+              0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Subtle scale on hover */
+.hover-scale {
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Icon hover effects */
+.hover-icon,
+svg[class*="lucide"] {
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              color 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-icon:hover,
+svg[class*="lucide"]:hover {
+  transform: scale(1.1);
+}
+
+/* Group hover effects for icons in containers */
+.group:hover svg {
+  transform: scale(1.1);
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Text link hover */
+.hover-text {
+  transition: color 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-text:hover {
+  color: rgb(59, 130, 246); /* blue-500 */
+}
+
+/* Border accent on hover */
+.hover-border,
+[class*="border-l-"] {
+  transition: border-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-border:hover,
+[class*="border-l-"]:hover {
+  border-color: rgb(59, 130, 246);
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Enhanced hover for colored border boxes */
+[class*="border-l-4"][class*="bg-"]:hover,
+[class*="border-l-8"][class*="bg-"]:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover for grid items */
+.grid > div[class*="bg-"]:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Hover for list items */
+li[class*="bg-"]:hover,
+li[class*="border-"]:hover {
+  transform: translateX(4px);
+}
+
+/* Hover for icon containers */
+div[class*="p-"][class*="bg-"][class*="rounded"]:has(svg):hover {
+  transform: scale(1.05);
+}
+
+/* Hover for text containers */
+p, span, h1, h2, h3, h4, h5, h6, li, td, th, blockquote, strong, em {
+  transition: color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Text block hover effects */
+p:hover, span:hover, h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover,
+li:hover, blockquote:hover {
+  color: rgb(59, 130, 246); /* blue-500 */
+  transform: translateX(2px);
+}
+
+/* Subtle background highlight for text blocks */
+.text-block-hover {
+  transition: background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              padding 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-radius 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  cursor: pointer;
+  display: inline-block;
+}
+
+.text-block-hover:hover {
+  background-color: rgba(59, 130, 246, 0.08);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  transform: translateX(2px);
+}
+
+/* Make all text elements focusable by default */
+p, h1, h2, h3, h4, h5, h6, blockquote, li {
+  cursor: pointer;
+}
+
+/* Add focusable class to all cards and containers */
+[class*="bg-"][class*="rounded"]:not(button):not(input):not(select):not(textarea) {
+  cursor: pointer;
+}
+
+/* Background color shift */
+.hover-bg {
+  transition: background-color 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Glow effect on hover */
+.hover-glow {
+  transition: box-shadow 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   SMOOTH ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 400ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+/* Stagger animation for lists */
+.animate-stagger > * {
+  opacity: 0;
+  animation: fadeIn 400ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.animate-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.animate-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.animate-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.animate-stagger > *:nth-child(6) { animation-delay: 250ms; }
+
+/* ============================================
+   INTERACTIVE ELEMENT ENHANCEMENTS
+   ============================================ */
+
+/* Button hover states */
+button {
+  transition: all 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid rgb(59, 130, 246);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   GRID & LAYOUT CONSISTENCY
+   ============================================ */
+
+/* Consistent grid gaps */
+.grid-consistent {
+  gap: 2.5rem; /* 40px */
+}
+
+/* Consistent padding */
+.p-consistent {
+  padding: 1.5rem; /* 24px */
+}
+
+/* Consistent border radius */
+.rounded-consistent {
+  border-radius: 0.75rem; /* 12px */
+}
+
+.rounded-consistent-lg {
+  border-radius: 1rem; /* 16px */
+}
+
+/* ============================================
+   TYPOGRAPHY ENHANCEMENTS
+   ============================================ */
+
+/* Smooth text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Consistent line heights */
+.text-leading-relaxed {
+  line-height: 1.75;
+}
+
+.text-leading-tight {
+  line-height: 1.25;
+}
+
+/* ============================================
+   COLOR CONSISTENCY HELPERS
+   ============================================ */
+
+/* Primary colors */
+.color-primary { color: rgb(37, 99, 235); } /* blue-600 */
+.color-secondary { color: rgb(147, 51, 234); } /* purple-600 */
+.color-success { color: rgb(16, 185, 129); } /* emerald-600 */
+.color-warning { color: rgb(245, 158, 11); } /* amber-600 */
+.color-danger { color: rgb(239, 68, 68); } /* red-600 */
+
+/* ============================================
+   SHADOW CONSISTENCY
+   ============================================ */
+
+.shadow-subtle {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+              0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-medium {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-large {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+              0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   FOCUS MODAL - Double-Click Isolation
+   ============================================ */
+
+.focus-modal-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 99999 !important;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInBackdrop 200ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  cursor: pointer;
+  margin: 0 !important;
+  padding: 0 !important;
+  will-change: opacity;
+}
+
+.focus-modal-backdrop.focus-modal-exiting {
+  animation: fadeOutBackdrop 300ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+/* When inside fullscreen container, use absolute positioning */
+:fullscreen .focus-modal-backdrop,
+:-webkit-full-screen .focus-modal-backdrop,
+:-moz-full-screen .focus-modal-backdrop,
+:-ms-fullscreen .focus-modal-backdrop {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.focus-modal-content {
+  position: relative;
+  /* Size will be set dynamically based on original element */
+  min-width: 150px;
+  min-height: 100px;
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.25),
+              0 8px 24px -8px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 0.5rem;
+  animation: liftUpContent 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  cursor: default;
+  overflow: hidden;
+  transform-origin: center center;
+  /* Ensure centering - flexbox from backdrop will center it */
+  margin: 0;
+  /* Prevent layout shifts */
+  box-sizing: border-box;
+  /* Smooth transitions for size changes */
+  transition: width 300ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              height 300ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  will-change: transform, width, height;
+}
+
+.focus-modal-content.focus-modal-content-exiting {
+  animation: liftDownContent 300ms cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.focus-modal-content > div {
+  /* Size will be set dynamically to match original element */
+  overflow: hidden !important;
+  position: relative;
+  /* Ensure content stays within bounds */
+  max-width: 100%;
+  max-height: 100%;
+  /* Prevent any content from overflowing */
+  contain: layout style paint;
+  /* Force all children to respect bounds */
+  isolation: isolate;
+}
+
+.focus-modal-content > div > * {
+  /* Ensure all direct children respect container bounds */
+  max-width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.focus-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  z-index: 10000;
+  color: rgb(71, 85, 105);
+  outline: none;
+  /* Better touch target for mobile */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.focus-modal-close:focus-visible {
+  outline: 2px solid rgb(37, 99, 235);
+  outline-offset: 2px;
+}
+
+.focus-modal-close:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  color: rgb(239, 68, 68);
+}
+
+.focus-modal-close:active {
+  transform: scale(0.95);
+}
+
+/* Animations */
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutBackdrop {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoomInContent {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes liftUpContent {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes liftDownContent {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Focusable component class */
+.focusable {
+  cursor: pointer;
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.4, 0.0, 0.2, 1),
+              box-shadow 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.focusable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.focusable:active {
+  transform: translateY(0);
+}
+
+/* Prevent text selection during double-click */
+.focusable {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ============================================
+   PRINT/EXPORT OVERRIDES
+   ============================================ */
+
+@media print {
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-icon:hover {
+    transform: none !important;
+  }
+  
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .focus-modal-backdrop {
+    display: none !important;
+  }
+}
+
