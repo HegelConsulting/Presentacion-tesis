@@ -57,7 +57,9 @@ const slideComponents = [
   Slides.Slide33_QA_ProofOfPossession,
   Slides.Slide34_QA_ProductionGaps,
   Slides.Slide35_QA_TrustEstablishment,
-  Slides.Slide36_QA_CryptographyUsage
+  Slides.Slide36_QA_CryptographyUsage,
+  Slides.Slide37_QA_CryptographicRoles,
+  Slides.Slide38_QA_TemporalValidity
 ];
 
 const slideNames = [
@@ -110,7 +112,9 @@ const slideNames = [
   'Q&A: Proof of Possession',
   'Q&A: Production Gaps',
   'Q&A: Trust Establishment',
-  'Q&A: Cryptography Usage'
+  'Q&A: Cryptography Usage',
+  'Q&A: Cryptographic Roles and Key Management',
+  'Q&A: Temporal Validity and Governance Boundary'
 ];
 
 function App() {

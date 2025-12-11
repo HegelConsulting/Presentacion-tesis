@@ -275,7 +275,7 @@ export const Slide07_AgentChallenge = () => (
           </p>
         </div>
         <p className="text-slate-600 text-base leading-relaxed">
-          Today, we hand over <strong>API Keys</strong> or <strong>Session Cookies</strong>—"God Mode" access that is total, opaque, and hard to revoke. There's no verifiable way to prove <em>who authorized whom</em> or <em>what scope</em> was granted.
+          Today, we hand over <strong>API Keys</strong> or <strong>Session Cookies</strong>: "God Mode" access that is total, opaque, and hard to revoke. There's no verifiable way to prove <em>who authorized whom</em> or <em>what scope</em> was granted.
         </p>
       </div>
 
@@ -2678,16 +2678,10 @@ export const Slide22_FutureWork = () => (
             <Database size={56} />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-3 relative z-10">Real-World Validation</h3>
-          <p className="text-slate-700 leading-relaxed text-sm mb-3 relative z-10">
+          <p className="text-slate-700 leading-relaxed text-sm relative z-10">
             Validate the architecture with <strong>live KYC credentials</strong> and real identity data to prove robustness 
             in production environments with heterogeneous formats and edge cases.
           </p>
-          <div className="mt-auto pt-3 border-t border-blue-200 relative z-10">
-            <div className="flex items-center gap-2 text-xs text-blue-700">
-              <CheckCircle size={14} className="text-blue-600" />
-              <span className="font-semibold">Target: 10K+ real credentials across multiple issuers</span>
-            </div>
-          </div>
         </div>
 
         <div className="p-8 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl border-2 border-purple-200 flex flex-col relative overflow-hidden group hover:border-purple-400 hover:shadow-xl transition-all">
@@ -2696,16 +2690,10 @@ export const Slide22_FutureWork = () => (
             <Rocket size={56} />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-3 relative z-10">Production Deployment</h3>
-          <p className="text-slate-700 leading-relaxed text-sm mb-3 relative z-10">
+          <p className="text-slate-700 leading-relaxed text-sm relative z-10">
             Deploy delegation chain anchors to <strong>public blockchains</strong> (Ethereum, Polygon) to measure 
             real-world gas costs, confirmation times, and operational overhead in production settings.
           </p>
-          <div className="mt-auto pt-3 border-t border-purple-200 relative z-10">
-            <div className="flex items-center gap-2 text-xs text-purple-700">
-              <CheckCircle size={14} className="text-purple-600" />
-              <span className="font-semibold">Target: &lt;$0.10 per anchor, &lt;30s confirmation</span>
-            </div>
-          </div>
         </div>
 
         <div className="p-8 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl border-2 border-emerald-200 flex flex-col relative overflow-hidden group hover:border-emerald-400 hover:shadow-xl transition-all">
@@ -2714,16 +2702,10 @@ export const Slide22_FutureWork = () => (
             <Zap size={56} />
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-3 relative z-10">Agent Ecosystem</h3>
-          <p className="text-slate-700 leading-relaxed text-sm mb-3 relative z-10">
+          <p className="text-slate-700 leading-relaxed text-sm relative z-10">
             Develop <strong>Agent SDKs</strong> and integration tooling to enable AI providers (OpenAI, Anthropic, etc.) 
             to natively issue and manage Delegation Grants, reducing adoption friction.
           </p>
-          <div className="mt-auto pt-3 border-t border-emerald-200 relative z-10">
-            <div className="flex items-center gap-2 text-xs text-emerald-700">
-              <CheckCircle size={14} className="text-emerald-600" />
-              <span className="font-semibold">Target: &lt;5min integration, zero-config delegation</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -4877,7 +4859,7 @@ export const Slide31_QA_ScopeFormalization = () => (
         <ul className="space-y-2 text-sm text-slate-300">
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span>Current scope is a <strong>placeholder</strong>—acknowledge this limitation</span>
+            <span>Current scope is a <strong>placeholder</strong>: acknowledge this limitation</span>
           </li>
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -4885,7 +4867,7 @@ export const Slide31_QA_ScopeFormalization = () => (
           </li>
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span>Policy language can be <strong>pluggable</strong>—ODRL, Rego, or future standards</span>
+            <span>Policy language can be <strong>pluggable</strong>: ODRL, Rego, or future standards</span>
           </li>
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -4943,7 +4925,7 @@ export const Slide32_QA_SuperAppIntegration = () => (
               <h4 className="font-bold text-slate-900 mb-2">External Verification</h4>
               <p className="text-sm text-slate-600 leading-relaxed">
                 For external verifiers, it's just another profile (<code className="bg-slate-100 px-2 py-1 rounded text-xs font-mono">vc-wechat-jwt</code>). 
-                No need for WeChat to open its internal systems—just attest to delegations externally.
+                No need for WeChat to open its internal systems: just attest to delegations externally.
               </p>
             </div>
           </div>
@@ -4959,7 +4941,7 @@ export const Slide32_QA_SuperAppIntegration = () => (
           </li>
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span>Preserves <strong>privacy</strong>—no need to open internal auth systems</span>
+            <span>Preserves <strong>privacy</strong>: no need to open internal auth systems</span>
           </li>
           <li className="flex items-start gap-2">
             <ArrowRight size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -4989,7 +4971,7 @@ export const Slide33_QA_ProofOfPossession = () => (
         </h3>
         <p className="text-slate-700 leading-relaxed text-sm">
           The DG's <code className="bg-white px-2 py-1 rounded text-xs font-mono border border-red-200">key_binding</code> links it to a delegate's public key. 
-          But this alone is not sufficient—we need <strong>active proof of possession</strong>.
+          But this alone is not sufficient: we need <strong>active proof of possession</strong>.
         </p>
       </div>
 
@@ -5029,7 +5011,7 @@ export const Slide33_QA_ProofOfPossession = () => (
         <ul className="space-y-2 text-sm text-slate-300">
           <li className="flex items-start gap-2">
             <CheckCircle size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span><strong>key_binding alone is insufficient</strong>—need active proof of possession</span>
+            <span><strong>key_binding alone is insufficient</strong>: need active proof of possession</span>
           </li>
           <li className="flex items-start gap-2">
             <CheckCircle size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -5037,7 +5019,7 @@ export const Slide33_QA_ProofOfPossession = () => (
           </li>
           <li className="flex items-start gap-2">
             <CheckCircle size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span>Prevents <strong>replay attacks</strong>—stolen DG cannot be reused</span>
+            <span>Prevents <strong>replay attacks</strong>: stolen DG cannot be reused</span>
           </li>
           <li className="flex items-start gap-2">
             <CheckCircle size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -5133,7 +5115,7 @@ export const Slide34_QA_ProductionGaps = () => (
           </li>
           <li className="flex items-start gap-2">
             <Info size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-            <span>Each gap has <strong>known solutions</strong>—the architecture enables them</span>
+            <span>Each gap has <strong>known solutions</strong>: the architecture enables them</span>
           </li>
           <li className="flex items-start gap-2">
             <Info size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
@@ -5497,6 +5479,295 @@ export const Slide36_QA_CryptographyUsage = () => (
               production-grade implementations. Real deployment requires audited libraries (e.g., libsodium, Bouncy Castle, 
               Hyperledger Ursa) with proper key management and side-channel resistance.
             </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </SlideLayout>
+);
+
+// --- 37. Q&A: Cryptographic Roles and Key Management ---
+export const Slide37_QA_CryptographicRoles = () => (
+  <SlideLayout title="Q&A: Cryptographic Roles and Key Management" subtitle="Functional specialization of key material in the Delegation Tetrahedron" section="Anticipating Questions">
+    <div className="flex flex-col h-full justify-center max-w-7xl mx-auto space-y-3">
+      {/* Compact Intro */}
+      <div className="bg-blue-50 p-3 rounded-xl border-l-4 border-blue-600 shadow-sm">
+        <p className="text-xs text-slate-700 leading-relaxed">
+          <strong>Cryptographic control</strong> enables entities to prove identity, assert authorization, and validate provenance 
+          <strong> without continuous connectivity or centralized mediation</strong>. Key material is <strong>functionally specialized</strong> for verifiable independence.
+        </p>
+      </div>
+
+      {/* Four Key Types in 2x2 Grid */}
+      <div className="grid grid-cols-2 gap-3">
+        {/* Signing Keys */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-purple-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <Key size={16} className="text-purple-600" />
+            <h4 className="font-bold text-slate-900 text-sm">Signing Keys</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Used by <strong>Issuers & Holders</strong> to create credentials, DGs, and proofs</p>
+          <div className="bg-purple-50 p-2 rounded text-xs text-purple-800 border border-purple-200">
+            <strong>Users:</strong> Issuers, Holders, Delegates<br/>
+            <strong>Property:</strong> Authenticity & non-repudiation
+          </div>
+        </div>
+
+        {/* Verification Keys */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <ShieldCheck size={16} className="text-emerald-600" />
+            <h4 className="font-bold text-slate-900 text-sm">Verification Keys</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Resolved by <strong>Verifiers & Status Services</strong> to validate signatures</p>
+          <div className="bg-emerald-50 p-2 rounded text-xs text-emerald-800 border border-emerald-200">
+            <strong>Sources:</strong> DID Docs, JWKS, Ledgers<br/>
+            <strong>Property:</strong> Public verification without exposing private keys
+          </div>
+        </div>
+
+        {/* Revocation Keys */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-red-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <XCircle size={16} className="text-red-600" />
+            <h4 className="font-bold text-slate-900 text-sm">Revocation Keys</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Maintain revocation registries, <strong>logically isolated</strong> to prevent linkage</p>
+          <div className="bg-red-50 p-2 rounded text-xs text-red-800 border border-red-200">
+            <strong>Privacy:</strong> Isolation prevents transaction correlation<br/>
+            <strong>Property:</strong> Unlinkability between revocation checks
+          </div>
+        </div>
+
+        {/* Delegation Keys */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-blue-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <Link2 size={16} className="text-blue-600" />
+            <h4 className="font-bold text-slate-900 text-sm">Delegation Keys</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Bind delegator & delegate via <code className="bg-blue-50 px-1 rounded text-xs">key_binding</code></p>
+          <div className="bg-blue-50 p-2 rounded text-xs text-blue-800 border border-blue-200">
+            <strong>Binding:</strong> DG contains delegate's public key<br/>
+            <strong>Property:</strong> Non-transferability & controlled propagation
+          </div>
+        </div>
+      </div>
+
+      {/* Status Context and Verifiable Independence */}
+      <div className="grid grid-cols-2 gap-3">
+        {/* Status Context */}
+        <div className="bg-slate-900 text-white p-3 rounded-xl shadow-sm">
+          <h4 className="font-bold text-xs mb-2 flex items-center gap-1">
+            <Activity size={14} className="text-blue-400" />
+            Status Context (S)
+          </h4>
+          <p className="text-xs text-slate-300 mb-2">All operations <strong>cryptographically sealed</strong>:</p>
+          <ul className="space-y-1 text-xs text-slate-300">
+            <li className="flex items-start gap-1">
+              <CheckCircle size={12} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+              <span><strong>Freshness:</strong> Data not stale</span>
+            </li>
+            <li className="flex items-start gap-1">
+              <CheckCircle size={12} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+              <span><strong>Key rotations:</strong> Periodic updates</span>
+            </li>
+            <li className="flex items-start gap-1">
+              <CheckCircle size={12} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+              <span><strong>Revocation:</strong> Verifiable via ledger/off-chain</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Verifiable Independence */}
+        <div className="bg-slate-900 text-white p-3 rounded-xl shadow-sm">
+          <h4 className="font-bold text-xs mb-2 flex items-center gap-1">
+            <ShieldCheck size={14} className="text-blue-400" />
+            Verifiable Independence
+          </h4>
+          <p className="text-xs text-slate-300 mb-2">
+            Strict separation of cryptographic responsibilities enables each participant to function securely 
+            <strong className="text-blue-400"> without implicit trust</strong> in others.
+          </p>
+          <div className="bg-slate-800 p-2 rounded text-xs text-slate-300 border border-slate-700">
+            <strong className="text-emerald-400">Result:</strong> Scalability & composability in open ecosystems where participants may never share administrative domains.
+          </div>
+        </div>
+      </div>
+
+      {/* Key Insight */}
+      <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-3 rounded-xl border-l-4 border-purple-500 shadow-sm">
+        <div className="flex items-start gap-2">
+          <Info size={16} className="text-purple-600 mt-0.5 flex-shrink-0" />
+          <div className="flex-1">
+            <p className="text-xs text-slate-700 leading-relaxed">
+              <strong>Key Insight:</strong> Functional specialization enables <strong>decentralized, trust-minimized</strong> operation. 
+              Each entity only needs specific key material for its role, reducing attack surface and enabling independent verification.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </SlideLayout>
+);
+
+// --- 38. Q&A: Temporal Validity and Governance Boundary ---
+export const Slide38_QA_TemporalValidity = () => (
+  <SlideLayout title="Q&A: Temporal Validity and Governance Boundary" subtitle="How nbf and exp parameters define validity windows for delegation chains" section="Anticipating Questions">
+    <div className="flex flex-col h-full justify-center max-w-7xl mx-auto space-y-3">
+      {/* Compact Intro */}
+      <div className="bg-blue-50 p-3 rounded-xl border-l-4 border-blue-600 shadow-sm">
+        <p className="text-xs text-slate-700 leading-relaxed">
+          The <strong>governance boundary</strong> is defined by temporal validity parameters (<code className="bg-white px-1 py-0.5 rounded text-blue-800 font-mono text-xs">nbf</code>, <code className="bg-white px-1 py-0.5 rounded text-blue-800 font-mono text-xs">exp</code>), <strong>ensuring coherence across time</strong>.
+        </p>
+      </div>
+
+      {/* Top Row: Parameters and Formula */}
+      <div className="grid grid-cols-3 gap-3">
+        {/* nbf */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <Activity size={16} className="text-emerald-600" />
+            <h4 className="font-bold text-slate-900 text-sm">nbf (Not Before)</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Earliest moment when DG becomes valid</p>
+          <div className="bg-emerald-50 p-1.5 rounded text-xs text-emerald-800 border border-emerald-200 font-mono">
+            "2024-06-01T00:00:00Z"
+          </div>
+        </div>
+
+        {/* exp */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-red-500 shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <XCircle size={16} className="text-red-600" />
+            <h4 className="font-bold text-slate-900 text-sm">exp (Expiration)</h4>
+          </div>
+          <p className="text-xs text-slate-600 mb-2">Latest moment when DG remains valid</p>
+          <div className="bg-red-50 p-1.5 rounded text-xs text-red-800 border border-red-200 font-mono">
+            "2024-12-31T23:59:59Z"
+          </div>
+        </div>
+
+        {/* Formula */}
+        <div className="bg-slate-900 text-white p-3 rounded-xl shadow-sm">
+          <h4 className="font-bold text-xs mb-2 flex items-center gap-1">
+            <ShieldCheck size={14} className="text-blue-400" />
+            Validity Condition
+          </h4>
+          <div className="bg-slate-800 p-2 rounded text-center border border-slate-700 mb-2">
+            <div className="text-lg font-mono text-blue-400 font-bold">
+              max(nbf<sub className="text-xs">i</sub>) ≤ t<sub className="text-xs">v</sub> ≤ min(exp<sub className="text-xs">i</sub>)
+            </div>
+          </div>
+          <p className="text-xs text-slate-400">All DGs in chain must be simultaneously valid</p>
+        </div>
+      </div>
+
+      {/* Middle Row: Example and Additional Constraints */}
+      <div className="grid grid-cols-2 gap-3">
+        {/* Example */}
+        <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-3 rounded-xl border-l-4 border-purple-500 shadow-sm">
+          <h4 className="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1">
+            <Info size={14} className="text-purple-600" />
+            Example: Chain Validity
+          </h4>
+          <div className="grid grid-cols-3 gap-2 mb-2">
+            <div className="bg-white p-2 rounded border border-purple-200">
+              <p className="text-xs font-bold text-purple-700 mb-0.5">DG₁</p>
+              <p className="text-xs text-slate-600 font-mono">nbf: 01-01</p>
+              <p className="text-xs text-slate-600 font-mono">exp: 12-31</p>
+            </div>
+            <div className="bg-white p-2 rounded border border-purple-200">
+              <p className="text-xs font-bold text-purple-700 mb-0.5">DG₂</p>
+              <p className="text-xs text-slate-600 font-mono">nbf: 03-01</p>
+              <p className="text-xs text-slate-600 font-mono">exp: 10-31</p>
+            </div>
+            <div className="bg-white p-2 rounded border border-purple-200">
+              <p className="text-xs font-bold text-purple-700 mb-0.5">DG₃</p>
+              <p className="text-xs text-slate-600 font-mono">nbf: 06-01</p>
+              <p className="text-xs text-slate-600 font-mono">exp: 09-30</p>
+            </div>
+          </div>
+          <div className="bg-white p-2 rounded border border-purple-300">
+            <p className="text-xs text-slate-700 font-mono">
+              max(nbfᵢ)=06-01 ≤ tᵥ ≤ min(expᵢ)=09-30
+            </p>
+            <p className="text-xs text-slate-600 mt-1 italic">Valid: June 1 - Sept 30, 2024</p>
+          </div>
+        </div>
+
+        {/* Additional Constraints */}
+        <div className="grid grid-cols-2 gap-2">
+          <div className="bg-white p-3 rounded-xl border-l-4 border-purple-500 shadow-sm">
+            <div className="flex items-center gap-1 mb-1">
+              <Layers size={14} className="text-purple-600" />
+              <h4 className="font-bold text-slate-900 text-xs">max_depth</h4>
+            </div>
+            <p className="text-xs text-slate-600">Bounded recursion: limits consecutive delegations</p>
+          </div>
+          <div className="bg-white p-3 rounded-xl border-l-4 border-indigo-500 shadow-sm">
+            <div className="flex items-center gap-1 mb-1">
+              <Lock size={14} className="text-indigo-600" />
+              <h4 className="font-bold text-slate-900 text-xs">non_transferable</h4>
+            </div>
+            <p className="text-xs text-slate-600">Bound to delegate's key via <code className="bg-indigo-50 px-0.5 rounded text-xs">key_binding</code></p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Row: Optional Fields and Summary */}
+      <div className="grid grid-cols-3 gap-3">
+        {/* Optional Fields */}
+        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 p-3 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+          <h4 className="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1">
+            <BarChart3 size={14} className="text-emerald-600" />
+            Optional Constraints
+          </h4>
+          <div className="space-y-1.5">
+            <div className="bg-white p-1.5 rounded border border-emerald-200">
+              <p className="text-xs font-bold text-emerald-700 mb-0.5">amount_limits</p>
+              <p className="text-xs text-slate-600 font-mono">{`{max_amount: 500}`}</p>
+            </div>
+            <div className="bg-white p-1.5 rounded border border-emerald-200">
+              <p className="text-xs font-bold text-emerald-700 mb-0.5">rate_limits</p>
+              <p className="text-xs text-slate-600 font-mono">{`{req/min: 100}`}</p>
+            </div>
+          </div>
+          <p className="text-xs text-slate-600 mt-2 italic">Enables interoperability with financial/API frameworks</p>
+        </div>
+
+        {/* Security Guarantees */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-amber-500 shadow-sm">
+          <h4 className="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1">
+            <CheckCircle size={14} className="text-amber-600" />
+            Security Guarantees
+          </h4>
+          <ul className="space-y-1 text-xs text-slate-600">
+            <li className="flex items-start gap-1">
+              <span className="text-amber-600 font-bold">•</span>
+              <span>Prevents premature/expired use</span>
+            </li>
+            <li className="flex items-start gap-1">
+              <span className="text-amber-600 font-bold">•</span>
+              <span>All chain links simultaneously valid</span>
+            </li>
+            <li className="flex items-start gap-1">
+              <span className="text-amber-600 font-bold">•</span>
+              <span>Bounded recursion</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Governance Boundary */}
+        <div className="bg-white p-3 rounded-xl border-l-4 border-blue-500 shadow-sm">
+          <h4 className="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1">
+            <Key size={14} className="text-blue-600" />
+            Governance Boundary
+          </h4>
+          <p className="text-xs text-slate-600 mb-2">
+            Temporal parameters control when delegated authority can be exercised.
+          </p>
+          <div className="bg-blue-50 p-1.5 rounded text-xs text-blue-800 border border-blue-200">
+            <strong>Key:</strong> Validity window shrinks as chain length increases.
           </div>
         </div>
       </div>
