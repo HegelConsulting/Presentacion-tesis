@@ -1,21 +1,23 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Download, FileText, Presentation, Maximize, Minimize, Edit, Save, RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, FileText, Presentation, Maximize, Minimize, Edit, Save, RotateCcw, Menu, X, Search } from 'lucide-react';
 import { exportToPDF, exportToPPT } from './services/exportService';
 import { EditableWrapper } from './components/EditableWrapper';
 import { useEditableContent } from './hooks/useEditableContent';
 import { FocusModal } from './components/FocusModal';
+import { Timer } from './components/Timer';
 import * as Slides from './components/PresentationSlides';
 
 const slideComponents = [
   Slides.Slide01_Title,
   Slides.Slide02_Background,
-  Slides.Slide03_Hook,
-  Slides.Slide04_StateArt_Fed,
+  Slides.Slide03_DigitalIdentityParadigms,
+  Slides.Slide05_StateArt_Fed,
   Slides.Slide05_StateArt_SSI,
   Slides.Slide05_5_PrivacySecurity,
-  Slides.Slide06_Problem,
-  Slides.Slide07_Solution_Overview,
-  Slides.Slide08_Tetrahedron,
+  Slides.Slide07_AgentChallenge,
+  Slides.Slide08_Problem,
+  Slides.Slide09_Solution_Overview,
+  Slides.Slide10_Tetrahedron,
   Slides.Slide09_DG_Concept,
   Slides.Slide10_DG_Structure,
   Slides.Slide11_Monotonicity,
@@ -24,21 +26,26 @@ const slideComponents = [
   Slides.Slide14_TG_Concept,
   Slides.Slide15_TG_Routing,
   Slides.Slide16_Architecture,
+  Slides.Slide16_5_BlockchainIntegration,
   Slides.Slide17_Dependencies,
+  Slides.Slide18_5_VRO,
   Slides.Slide17_5_VerificationPipeline_Part1,
   Slides.Slide17_6_VerificationPipeline_Part2,
   Slides.Slide18_Prototype,
-  Slides.Slide18_5_VRO,
   Slides.Slide19_Scenarios,
+  Slides.Slide19_5_BatchExecution,
   Slides.Slide20_MetricsPerf,
   Slides.Slide20_5_InvariantValidation,
+  Slides.Slide20_6_SizeOverhead,
   Slides.Slide21_MetricsAnchor,
-  Slides.Slide21_5_Limitations_Part1,
-  Slides.Slide21_6_DesignTradeoffs,
+  Slides.Slide21_5_MetricsAnchorAnalysis,
+  Slides.Slide21_6_Limitations_Part1,
+  Slides.Slide21_7_DesignTradeoffs,
   Slides.Slide22_FutureWork,
   Slides.Slide22_5_TheoreticalContributions,
   Slides.Slide23_Conclusion,
   Slides.Slide24_End,
+  Slides.Slide24_5_QA_RealWorldDemo,
   Slides.Slide25_QA_ArchitecturalPivot,
   Slides.Slide26_QA_RootOfTrust,
   Slides.Slide27_QA_UnknownStatus,
@@ -48,22 +55,81 @@ const slideComponents = [
   Slides.Slide31_QA_ScopeFormalization,
   Slides.Slide32_QA_SuperAppIntegration,
   Slides.Slide33_QA_ProofOfPossession,
-  Slides.Slide34_QA_ProductionGaps
+  Slides.Slide34_QA_ProductionGaps,
+  Slides.Slide35_QA_TrustEstablishment,
+  Slides.Slide36_QA_CryptographyUsage
+];
+
+const slideNames = [
+  'Title',
+  'Researcher Background',
+  'Digital Identity: Two Paradigms',
+  'State of the Art: Federated Identity',
+  'State of the Art: SSI',
+  'Privacy & Security',
+  'The Agent Challenge',
+  'The Core Problem',
+  'The Proposed Framework',
+  'The Delegation Tetrahedron',
+  'Delegation Grant: Concept',
+  'Delegation Grant: Structure',
+  'Monotonicity Property',
+  'CVC: Concept',
+  'CVC: Structure',
+  'Trust Gateway: Concept',
+  'Trust Gateway: Routing',
+  'Layered Architecture',
+  'Blockchain Integration',
+  'Dependencies',
+  'Verification Pipeline (Part 1)',
+  'Verification Pipeline (Part 2)',
+  'Prototype',
+  'VRO: Verification Result Object',
+  'Scenarios',
+  'Batch Execution Procedure',
+  'Metrics: Performance',
+  'Invariant Validation',
+  'Size Overhead',
+  'Metrics: Anchor',
+  'Metrics: Anchor Analysis',
+  'Limitations (Part 1)',
+  'Design Tradeoffs',
+  'Future Work',
+  'Theoretical Contributions',
+  'Conclusion',
+  'Thank You',
+  'Q&A: Real-World Demo',
+  'Q&A: Architectural Pivot',
+  'Q&A: Root of Trust',
+  'Q&A: Unknown Status',
+  'Q&A: DG vs OAuth',
+  'Q&A: Wallet Role',
+  'Q&A: Economic Model',
+  'Q&A: Scope Formalization',
+  'Q&A: Super App Integration',
+  'Q&A: Proof of Possession',
+  'Q&A: Production Gaps',
+  'Q&A: Trust Establishment',
+  'Q&A: Cryptography Usage'
 ];
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [isGeneratingPPT, setIsGeneratingPPT] = useState(false);
+  const [pdfProgress, setPdfProgress] = useState({ current: 0, total: 0 });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [focusedElement, setFocusedElement] = useState<HTMLElement | null>(null);
   const [slideInputValue, setSlideInputValue] = useState('');
   const [showSlideInput, setShowSlideInput] = useState(false);
+  const [showSlideNavigator, setShowSlideNavigator] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const focusedElementRef = useRef<HTMLElement | null>(null);
   const slideContainerRef = useRef<HTMLDivElement>(null);
   const slideInputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const { hasChanges, resetAll } = useEditableContent();
 
   const handleSlideChange = (newSlide: number) => {
@@ -142,6 +208,26 @@ function App() {
         return;
       }
       
+      // 'N' key to toggle slide navigator (only in fullscreen)
+      if ((e.key === 'n' || e.key === 'N') && isFullscreen && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setShowSlideNavigator(!showSlideNavigator);
+        if (!showSlideNavigator) {
+          setTimeout(() => searchInputRef.current?.focus(), 100);
+        } else {
+          setSearchQuery('');
+        }
+        return;
+      }
+      
+      // Close navigator on Escape (if open)
+      if (e.key === 'Escape' && showSlideNavigator) {
+        e.preventDefault();
+        setShowSlideNavigator(false);
+        setSearchQuery('');
+        return;
+      }
+      
       if (e.key === 'ArrowRight' || e.key === ' ') {
         if (currentSlide < slideComponents.length - 1 && !isTransitioning) {
           e.preventDefault();
@@ -154,7 +240,7 @@ function App() {
           prevSlide();
         }
       }
-      if (e.key === 'Escape' && isFullscreen) {
+      if (e.key === 'Escape' && isFullscreen && !showSlideNavigator) {
         e.preventDefault();
         exitFullscreen();
       }
@@ -169,7 +255,7 @@ function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSlide, isFullscreen, isTransitioning, focusedElement, showSlideInput, nextSlide, prevSlide]);
+  }, [currentSlide, isFullscreen, isTransitioning, focusedElement, showSlideInput, showSlideNavigator, nextSlide, prevSlide]);
 
   // Fullscreen change listener
   useEffect(() => {
@@ -261,12 +347,21 @@ function App() {
 
   const handleExportPDF = async () => {
     setIsGeneratingPDF(true);
+    setPdfProgress({ current: 0, total: 0 });
     try {
-      await exportToPDF('Thesis_Presentation_DavidSaavedra', 'print-root');
+      await exportToPDF(
+        'Thesis_Presentation_DavidSaavedra', 
+        'print-root',
+        (current, total) => {
+          setPdfProgress({ current, total });
+        }
+      );
     } catch (error) {
       console.error('Error exporting PDF:', error);
+      alert(`Error al generar PDF: ${error instanceof Error ? error.message : 'Error desconocido'}`);
     } finally {
       setIsGeneratingPDF(false);
+      setPdfProgress({ current: 0, total: 0 });
     }
   };
 
@@ -286,13 +381,19 @@ function App() {
   // Handle double-click to focus components
   useEffect(() => {
     if (!slideContainerRef.current || isEditing) return; // Don't enable focus mode while editing
+    if (focusedElement) return; // Don't allow opening another modal if one is already open
 
     const handleDoubleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       
       // Skip if clicking on buttons, inputs, or the close button
       if (target.tagName === 'BUTTON' || target.tagName === 'INPUT' || 
-          target.closest('button, input, .focus-modal-close')) {
+          target.closest('button, input, .focus-modal-close, .focus-modal-backdrop, .focus-modal-content')) {
+        return;
+      }
+      
+      // Skip if clicking inside the modal
+      if (target.closest('.focus-modal-backdrop')) {
         return;
       }
       
@@ -337,10 +438,10 @@ function App() {
     };
   }, [currentSlide, isEditing]);
 
-  const closeFocusModal = () => {
+  const closeFocusModal = useCallback(() => {
     setFocusedElement(null);
     focusedElementRef.current = null;
-  };
+  }, []);
 
   return (
     <div className={isFullscreen ? '' : 'min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 md:p-8'}>
@@ -398,9 +499,12 @@ function App() {
         {isFullscreen && (
           <>
             {/* Top Right Controls */}
-            <div className="absolute top-4 right-4 z-50 flex items-center gap-4">
+            <div className="absolute top-4 right-4 z-50 flex items-center gap-2">
+              {/* Timer - Isolated component */}
+              <Timer />
+              
               {showSlideInput ? (
-                <div className="flex items-center gap-2 bg-black/70 px-3 py-2 rounded-lg backdrop-blur-sm">
+                <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-white/10">
                   <input
                     ref={slideInputRef}
                     type="number"
@@ -417,17 +521,17 @@ function App() {
                         }
                       }, 200);
                     }}
-                    className="w-16 px-2 py-1 bg-white/10 text-white border border-white/20 rounded text-sm font-mono focus:outline-none focus:border-white/40 focus:bg-white/20"
+                    className="w-12 px-1.5 py-0.5 bg-white/10 text-white border border-white/20 rounded text-xs font-mono focus:outline-none focus:border-white/40 focus:bg-white/20"
                     placeholder={`1-${slideComponents.length}`}
                     autoFocus
                   />
-                  <span className="text-white/60 text-xs font-mono">/ {slideComponents.length}</span>
+                  <span className="text-white/60 text-[10px] font-mono">/ {slideComponents.length}</span>
                   <button
                     onClick={handleSlideInputSubmit}
-                    className="p-1 text-white hover:text-blue-400 transition-colors"
+                    className="p-0.5 text-white/90 hover:text-white transition-colors"
                     title="Go to slide (Enter)"
                   >
-                    <ChevronRight size={16} />
+                    <ChevronRight size={12} />
                   </button>
                 </div>
               ) : (
@@ -437,20 +541,98 @@ function App() {
                     setSlideInputValue(String(currentSlide + 1));
                     setTimeout(() => slideInputRef.current?.focus(), 100);
                   }}
-                  className="text-white bg-black/50 px-4 py-2 rounded-lg backdrop-blur-sm font-mono text-sm hover:bg-black/70 transition-colors cursor-pointer"
+                  className="text-white/90 bg-black/30 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-white/10 font-mono text-xs hover:bg-black/40 hover:text-white transition-all cursor-pointer"
                   title="Click to jump to slide (or press G)"
                 >
                   {currentSlide + 1} / {slideComponents.length}
                 </button>
               )}
+              
+              {/* Slide Navigator Toggle */}
+              <button
+                onClick={() => {
+                  setShowSlideNavigator(!showSlideNavigator);
+                  if (!showSlideNavigator) {
+                    setTimeout(() => searchInputRef.current?.focus(), 100);
+                  } else {
+                    setSearchQuery('');
+                  }
+                }}
+                className="p-2 bg-black/30 backdrop-blur-md hover:bg-black/40 text-white/90 hover:text-white rounded-lg border border-white/10 transition-all"
+                title="Slide Navigator (N)"
+              >
+                {showSlideNavigator ? <X size={16} /> : <Menu size={16} />}
+              </button>
+              
               <button
                 onClick={exitFullscreen}
-                className="p-3 bg-black/50 hover:bg-black/70 text-white rounded-full backdrop-blur-sm transition-colors"
+                className="p-2 bg-black/30 backdrop-blur-md hover:bg-black/40 text-white/90 hover:text-white rounded-lg border border-white/10 transition-all"
                 title="Exit Fullscreen (ESC)"
               >
-                <Minimize size={20} />
+                <Minimize size={16} />
               </button>
             </div>
+            
+            {/* Slide Navigator Dropdown */}
+            {showSlideNavigator && (
+              <div className="absolute top-14 right-4 z-50 w-80 bg-black/40 backdrop-blur-xl rounded-lg shadow-2xl border border-white/20 overflow-hidden">
+                <div className="p-3 border-b border-white/10">
+                  <div className="relative">
+                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search slides..."
+                      className="w-full pl-8 pr-3 py-2 bg-white/10 text-white/90 border border-white/20 rounded text-sm focus:outline-none focus:border-white/40 focus:bg-white/15 placeholder:text-white/40"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setShowSlideNavigator(false);
+                          setSearchQuery('');
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+                <div className="max-h-96 overflow-y-auto">
+                  {slideNames
+                    .map((name, index) => ({ name, index }))
+                    .filter(({ name }) => 
+                      name.toLowerCase().includes(searchQuery.toLowerCase())
+                    )
+                    .map(({ name, index }) => (
+                      <button
+                        key={index}
+                        onClick={() => {
+                          handleSlideChange(index);
+                          setShowSlideNavigator(false);
+                          setSearchQuery('');
+                        }}
+                        className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
+                          index === currentSlide
+                            ? 'bg-blue-600/20 text-white border-l-2 border-blue-400/60'
+                            : 'text-white/70 hover:bg-white/10 hover:text-white/90'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">{name}</span>
+                          <span className="text-xs text-white/30 font-mono ml-2">
+                            {index + 1}
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  {slideNames.filter((name) => 
+                    name.toLowerCase().includes(searchQuery.toLowerCase())
+                  ).length === 0 && (
+                    <div className="px-4 py-8 text-center text-white/30 text-sm">
+                      No slides found
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
             
             {/* Navigation Arrows - Only show when not transitioning */}
             {!isTransitioning && (
@@ -477,8 +659,8 @@ function App() {
               </>
             )}
             
-            {/* Footer - Only in Fullscreen (not on slide 1) */}
-            {currentSlide !== 0 && (
+            {/* Footer - Only in Fullscreen (not on slide 1 or Thank You slide) */}
+            {currentSlide !== 0 && slideNames[currentSlide] !== 'Thank You' && (
               <div className="absolute bottom-0 left-0 right-0 z-50 px-10 py-4 border-t border-slate-200 bg-white/95 backdrop-blur-sm flex justify-between items-center text-xs text-slate-400 uppercase tracking-widest font-medium">
                 <span>Interoperable Architecture for Digital Identity Delegation</span>
                 <span>David Ricardo Saavedra Martinez</span>
@@ -627,10 +809,20 @@ function App() {
         <button 
           onClick={handleExportPDF}
           disabled={isGeneratingPDF || isGeneratingPPT}
-          className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold shadow-lg"
+          className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold shadow-lg relative overflow-hidden"
         >
           {isGeneratingPDF ? (
-            <span className="animate-pulse">Generating PDF...</span>
+            <>
+              <span className="animate-pulse">
+                {pdfProgress.total > 0 
+                  ? `Generando PDF... ${pdfProgress.current}/${pdfProgress.total}` 
+                  : 'Generando PDF...'}
+              </span>
+              {pdfProgress.total > 0 && (
+                <div className="absolute bottom-0 left-0 h-1 bg-blue-400 transition-all duration-300" 
+                     style={{ width: `${(pdfProgress.current / pdfProgress.total) * 100}%` }} />
+              )}
+            </>
           ) : (
             <>
               <FileText size={20} />

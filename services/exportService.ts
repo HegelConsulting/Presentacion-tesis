@@ -43,12 +43,16 @@ export const exportPresentation = async (options: ExportOptions): Promise<void> 
 /**
  * Export to PDF
  */
-export const exportToPDF = async (filename?: string, elementId?: string): Promise<void> => {
-  return exportPresentation({
-    format: 'pdf',
-    filename,
-    elementId
-  });
+export const exportToPDF = async (
+  filename?: string, 
+  elementId?: string,
+  onProgress?: (current: number, total: number) => void
+): Promise<void> => {
+  return generatePDF(
+    elementId || DEFAULT_ELEMENT_ID, 
+    filename ? `${filename}.pdf` : `${DEFAULT_FILENAME}.pdf`,
+    onProgress
+  );
 };
 
 /**
@@ -61,6 +65,7 @@ export const exportToPPT = async (filename?: string, elementId?: string): Promis
     elementId
   });
 };
+
 
 
 
